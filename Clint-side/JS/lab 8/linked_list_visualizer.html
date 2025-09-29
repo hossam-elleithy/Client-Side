@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Linked List Visualizer</title>
+  <style>
+    body {
+      background: #0f1724;
+      color: #e6eef8;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .panel {
+      background: #1a2335;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .controls input {
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      min-width: 120px;
+    }
+
+    .controls button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      background: #60a5fa;
+      color: #04233a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .canvas {
+      margin-top: 14px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .node {
+      min-width: 80px;
+      height: 50px;
+      border-radius: 8px;
+      background: #052a3f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      color: #cfe9ff;
+      transition: all 0.3s ease;
+    }
+
+    .node.entering {
+      animation: nodeIn 0.4s ease;
+    }
+
+    @keyframes nodeIn {
+      from {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .node.removed {
+      animation: nodeFade 0.3s ease forwards;
+    }
+
+    @keyframes nodeFade {
+      to {
+        opacity: 0;
+        transform: scale(0.5) rotate(-6deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Linked List (Push, Pop, Length)</h1>
+  <div class="panel">
+    <div class="controls">
+      <input id="valueInput" type="text" placeholder="Enter value" />
+      <button id="pushBtn">Push</button>
+      <button id="popBtn">Pop</button>
+      <button id="lengthBtn">Get Length</button>
+    </div>
+    <div class="canvas" id="nodes"></div>
+    <p>Length: <span id="lengthDisplay">0</span></p>
+  </div>
+
+  <script>
+    class Node {
+      constructor(value){
+        this.value = value;
+        this.next = null;
+      }
+    }
+
+    class LinkedList {
+      constructor(){
+        this.head = null;
+        this.tail = null;
+        this.length = 0;
+      }
+      push(value){
+        const node = new Node(value);
+        if(!this.head){
+          this.head = this.tail = node;
+        } else {
+          this.tail.next = node;
+          this.tail = node;
+        }
+        this.length++;
+      }
+      pop(){
+        if(!this.head) return undefined;
+        if(this.length === 1){
+          const removed = this.head;
+          this.head = this.tail = null;
+          this.length = 0;
+          return removed;
+        }
+        let current = this.head;
+        let prev = null;
+        while(current.next){ prev = current; current = current.next; }
+        prev.next = null;
+        this.tail = prev;
+        this.length--;
+        return current;
+      }
+    }
+
+    const list = new LinkedList();
+    const nodesEl = document.getElementById('nodes');
+    const lengthDisplay = document.getElementById('lengthDisplay');
+
+    function render(){
+      nodesEl.innerHTML = '';
+      let cur = list.head;
+      while(cur){
+        const node = document.createElement('div');
+        node.className = 'node entering';
+        node.textContent = cur.value;
+        nodesEl.appendChild(node);
+        cur = cur.next;
+      }
+      lengthDisplay.textContent = list.length;
+    }
+
+    document.getElementById('pushBtn').addEventListener('click', ()=>{
+      const val = document.getElementById('valueInput').value.trim();
+      if(val === '') return;
+      list.push(val);
+      render();
+    });
+
+    document.getElementById('popBtn').addEventListener('click', ()=>{
+      if(list.length === 0) return;
+      list.pop();
+      render();
+    });
+
+    document.getElementById('lengthBtn').addEventListener('click', ()=>{
+      alert(`Linked List Length: ${list.length}`);
+    });
+  </script>
+</body>
+</html>

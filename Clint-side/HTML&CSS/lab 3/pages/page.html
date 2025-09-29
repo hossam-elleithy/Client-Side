@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        ul {
+            list-style-type: none; 
+            margin: 0;
+            padding: 0;
+            background-color: #333;
+            overflow: hidden;
+        }
+        li {
+            display: inline-block; 
+        }
+        li a {
+            display: inline-block; 
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+        }
+        li a:hover {
+            background-color: green;
+        }
+        .fixed {
+            position: fixed; 
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+         .sticky {
+            position: sticky; 
+            top: 0;
+            z-index: 10;
+        } 
+        .content {
+            padding: 20px; 
+        }
+        .image{
+            position: relative;
+        }
+        .img {
+            position: relative;
+            margin-left:auto ;
+            margin-right: auto;
+            width: 80%;
+            height: auto;
+            display: block;
+        }
+
+        .text-block {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            z-index: 2;
+        }
+
+        .text-block h4 {
+            margin: 0;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px; /* space between cards */
+            justify-content: center;
+            padding: 20px;
+            background: #f3f3f3;
+        }
+
+        .card {
+            background: white;
+            width: 280px; /* fixed card width */
+            border: 1px solid #ddd;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .card-content {
+            padding: 10px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .menu {
+            list-style-type: none;
+            width: 60vh;
+            margin : 10;
+            margin-left:auto ;
+            margin-right: auto;
+            padding: 0;
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        .menu li {
+            display:block;
+        }
+
+        .menu li a {
+            display: block;
+            color: white;
+            text-align: left;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+
+        .menu li a:hover {
+            background-color: #ff0000; /* Red background on hover like W3Schools */
+        }
+
+    </style>
+</head>
+<body>
+    <ul class="sticky">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="content">
+        <h2>Wlcome</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dicta ad velit beatae dolores. Dolor, accusamus quidem in quam ipsum cupiditate odit assumenda porro quia eius quas vitae? Cumque veniam cum nisi doloremque expedita quod molestias in hic sint, deserunt quibusdam est aut, amet, laborum aliquid optio harum beatae. At, fuga! Nobis totam voluptate similique minima accusamus perspiciatis sunt maiores nihil est consequuntur, iusto iure impedit quasi amet aperiam nesciunt, rem deserunt eligendi repellat dicta a sapiente expedita. Ad fuga quibusdam, laborum laudantium ea asperiores, numquam aspernatur tempore nobis voluptates aperiam voluptatem doloremque perferendis? Nesciunt, tempore cupiditate similique harum soluta quidem eligendi magnam, perspiciatis nemo tempora recusandae maxime obcaecati laborum quis libero quibusdam voluptatem itaque eveniet! Quasi atque veniam quidem, similique ipsa sapiente necessitatibus ducimus molestiae unde accusamus animi delectus doloremque neque cum fugiat expedita! Quis dolorem eaque voluptates pariatur, amet alias doloremque voluptas delectus, labore ipsa animi reiciendis debitis impedit dolor est dolore autem. Fugiat enim officia labore aut nobis nihil illum expedita inventore molestias suscipit molestiae, quas magni eum, explicabo numquam ut totam perspiciatis, eveniet voluptas doloremque vero culpa illo aspernatur? Sunt ex odit id maiores sapiente delectus, accusamus impedit, fuga laborum expedita molestiae harum ipsa? Iusto porro magnam illum facilis error! Quam architecto, quisquam atque autem maxime blanditiis totam, ut quos voluptatem possimus necessitatibus officiis odio libero temporibus, eius laboriosam adipisci repellat. Delectus quas minima adipisci sint, voluptate quos quae voluptatem inventore cupiditate eum commodi similique perspiciatis maiores corporis saepe suscipit dolorem ex, ad ipsa ratione in nostrum dolores accusamus. Excepturi explicabo dolorem nam quidem, laborum distinctio sint nostrum porro nisi assumenda illo amet quo aut quod. Ipsa sequi blanditiis sunt laudantium tempora molestiae quam, a nihil sint velit quae debitis consequuntur temporibus eligendi impedit maiores dolorem ipsam aliquam laborum quod. Perferendis quidem possimus expedita vitae porro. Repellendus non, voluptate accusamus deserunt ipsum soluta? Dolorum ipsa perferendis corrupti molestias, veniam aspernatur ratione, omnis ducimus inventore fuga itaque. Beatae a veniam saepe fugit veritatis ipsam odio nemo libero distinctio quia laudantium porro incidunt corrupti accusamus ut nisi quae labore sunt facere id, ad, rem officia quo. Error repudiandae neque quo reiciendis minima itaque illo voluptates hic, assumenda ea nostrum, tempore iusto nam minus consequuntur! Fuga qui omnis aliquam! Possimus reprehenderit deleniti doloribus voluptates illo nisi, laboriosam voluptas quidem suscipit, maiores, aperiam veritatis dolores molestiae ut animi eos distinctio vel explicabo officia? Temporibus eius aperiam optio et, amet nostrum quas neque expedita ab quisquam sint quae odio consectetur eveniet numquam reiciendis mollitia delectus? Ipsa consectetur ducimus totam laudantium amet animi ullam assumenda suscipit exercitationem libero expedita, minus, cumque hic! Minus maiores ea, ut similique pariatur tempore omnis error aspernatur eum ipsam asperiores ipsum facere et commodi fugiat? Necessitatibus, assumenda aliquid. Quidem, veniam inventore. Facilis reprehenderit tempora maiores saepe, provident quia et itaque incidunt numquam voluptatum deleniti. Nisi, quas provident. Vel ipsa atque saepe totam molestias iure harum dicta unde sapiente sequi officia, tenetur quia aspernatur sit, eligendi vero laboriosam minima porro. Ab culpa ipsum reiciendis nemo nesciunt fuga non odio.</p>
+        <div class="image">
+            <div class="img">
+                <img src="https://images.pexels.com/photos/189349/pexels-photo-189349.jpeg" width=100% alt="Nature">
+            <div class="text-block">
+                <h4>Nature</h4>
+                <p>What a beautiful sunrise</p>
+            </div>
+         </div>
+            
+        </div>
+    </div>
+    <div class="gallery">
+    <div class="card">
+        <img src="/lab 3/assets/mountains.png" alt="Mountains">
+        <div class="card-content">
+            <h3>Mountains</h3>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Recusandae, id consectetur consequuntur voluptatum quisquam unde laboriosam hic ea reprehenderit possimus blanditiis a nemo maiores eaque! Optio, est aliquid! Iste corrupti cum, dignissimos doloribus molestiae repellendus dicta dolores officiis dolorem, esse illum, maiores architecto inventore incidunt suscipit eius asperiores dolorum! Voluptatibus?</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/lab 3/assets/light.png" alt="Lights">
+        <div class="card-content">
+            <h3>Lights</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia dolor laudantium perferendis dicta hic ipsa vero? A ipsam voluptatem corporis. Eius aspernatur eaque quam omnis dolores amet obcaecati! Quibusdam quisquam, aut obcaecati eum assumenda delectus sint mollitia odit tempore nemo vero ullam aspernatur molestiae porro, impedit, nisi fugit facilis quaerat!</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/lab 3/assets/forst.png" alt="Forest">
+        <div class="card-content">
+            <h3>Forest</h3>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Porro aspernatur quos perferendis necessitatibus fugit aut obcaecati rerum, libero nam iste voluptatibus sed minus ipsam culpa natus quis cumque laboriosam! Explicabo porro quod, natus voluptates iusto aut animi soluta aliquam harum blanditiis eveniet dolore pariatur placeat. Repudiandae id debitis accusamus illo!</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/lab 3/assets/retro.png" alt="Retro">
+        <div class="card-content">
+            <h3>Retro</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, sunt excepturi facere pariatur rerum magnam dolorum laudantium voluptates cumque assumenda ipsa est odit aperiam saepe doloribus consequuntur ex, voluptatem numquam. Ratione est placeat et minima quos dolor vitae reprehenderit necessitatibus. Facere voluptate alias perspiciatis rem obcaecati dolores culpa iure at!</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/lab 3/assets/fast.png" alt="Fast">
+        <div class="card-content">
+            <h3>Fast</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae magnam veniam distinctio perspiciatis quam, perferendis cumque incidunt optio obcaecati quod blanditiis ex aspernatur deleniti! Sit fugit tenetur at, totam ratione, non iusto repellendus consectetur vero perferendis maiores cumque ab. A voluptas saepe atque ipsa repellat? Dolorem cupiditate explicabo expedita repellendus.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/lab 3/assets/classic.png" alt="Classic">
+        <div class="card-content">
+            <h3>Classic</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem vero aspernatur nam assumenda facilis at, voluptas distinctio ipsam dicta esse officia laboriosam, eius commodi ratione nemo! Cupiditate optio eos eligendi vitae ut explicabo, doloribus reprehenderit praesentium nihil harum deserunt veniam modi consequuntur, enim a et tempora. Architecto culpa voluptatibus harum.</p>
+        </div>
+    </div>
+</div>
+<ul class="menu">
+    <li><a href="#">Google</a></li>
+    <li><a href="#">W3Schools</a></li>
+    <li><a href="#">Youtube</a></li>
+    <li><a href="#">X</a></li>
+</ul>
+</body>
+</html>
